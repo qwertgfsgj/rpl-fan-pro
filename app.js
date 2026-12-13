@@ -1,4 +1,11 @@
-const tg = window.Telegram.WebApp;
+const tg = window.Telegram?.WebApp || {
+    expand: () => {},
+    showAlert: (msg) => alert(msg),
+    sendData: (data) => alert("Тест отправки: " + data),
+    openTelegramLink: (url) => window.open(url, "_blank"),
+    openLink: (url) => window.open(url, "_blank"),
+    initDataUnsafe: {}
+};
 tg.expand();
 
 const urlParams = new URLSearchParams(window.location.search);

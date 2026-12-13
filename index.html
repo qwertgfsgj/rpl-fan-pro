@@ -5,15 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>RPL PRO HUB 2026/27</title>
     <script>
-        var tgScript = document.createElement('script');
-        tgScript.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
-        document.head.appendChild(tgScript);
+        var s = document.createElement('script');
+        s.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
+        s.onload = function() {
+            var app = document.createElement('script');
+            app.src = 'app.js?v=4';
+            document.body.appendChild(app);
+        };
+        document.head.appendChild(s);
     </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="top-bar">
-        <div style="font-weight: 800; font-size: 15px; display:flex; align-items:center; gap:6px;">
+        <div style="font-weight: 800; font-size: 16px; display:flex; align-items:center; gap:6px;">
             <span>⚽ RPL PRO</span>
             <span id="vip-badge" style="display:none; background:var(--gold); color:#000; font-size:10px; padding:2px 6px; border-radius:6px;">👑 VIP</span>
         </div>
@@ -24,52 +29,42 @@
     </div>
 
     <div id="page-matches" class="page active">
-        <div class="section-title">🔥 Топ-матчи 18-го тура (Февраль 2027)</div>
-        
+        <div class="section-title">🔥 Ближайшие топ-матчи (18-й тур)</div>
         <div class="card">
             <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">27.02 • 17:45</span><span style="font-size:11px; color:var(--gold);">Награда: +<span class="reward-val">100</span> 🪙</span></div>
-            <div class="teams-row"><span>Краснодар</span><span>VS</span><span>Спартак</span></div>
-            <div class="vip-tip" id="tip-1">🔒 <b>VIP-прогноз эксперта:</b> Обе забьют (ОЗ) • Вероятность 74% (Доступно с VIP)</div>
+            <div class="teams-row"><span>Краснодар</span><span style="color:var(--muted); font-size:13px;">VS</span><span>Спартак</span></div>
+            <div class="vip-tip" id="tip-1">🔒 <b>VIP-аналитика:</b> Обе забьют (ОЗ) • Вероятность 74% (Доступно с VIP)</div>
             <div class="predict-box">
                 <input type="number" id="p1_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p1_a" min="0" max="15" placeholder="0">
                 <button class="btn" onclick="sendAction('predict', {match: 'Краснодар - Спартак', score: val('p1_h')+':'+val('p1_a')})">Поставить</button>
             </div>
         </div>
-
         <div class="card">
             <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">27.02 • 15:15</span><span style="font-size:11px; color:var(--gold);">Награда: +<span class="reward-val">100</span> 🪙</span></div>
-            <div class="teams-row"><span>Ростов</span><span>VS</span><span>ЦСКА</span></div>
-            <div class="vip-tip" id="tip-2">🔒 <b>VIP-прогноз эксперта:</b> Тотал больше 2.5 • Вероятность 68% (Доступно с VIP)</div>
+            <div class="teams-row"><span>Ростов</span><span style="color:var(--muted); font-size:13px;">VS</span><span>ЦСКА</span></div>
+            <div class="vip-tip" id="tip-2">🔒 <b>VIP-аналитика:</b> Тотал больше 2.5 • Вероятность 68% (Доступно с VIP)</div>
             <div class="predict-box">
                 <input type="number" id="p2_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p2_a" min="0" max="15" placeholder="0">
                 <button class="btn" onclick="sendAction('predict', {match: 'Ростов - ЦСКА', score: val('p2_h')+':'+val('p2_a')})">Поставить</button>
             </div>
         </div>
-
         <div class="card">
             <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">28.02 • 17:15</span><span style="font-size:11px; color:var(--gold);">Награда: +<span class="reward-val">100</span> 🪙</span></div>
-            <div class="teams-row"><span>Зенит</span><span>VS</span><span>Факел</span></div>
-            <div class="vip-tip" id="tip-3">🔒 <b>VIP-прогноз эксперта:</b> Победа Зенита с форой (-1.5) (Доступно с VIP)</div>
+            <div class="teams-row"><span>Зенит</span><span style="color:var(--muted); font-size:13px;">VS</span><span>Факел</span></div>
+            <div class="vip-tip" id="tip-3">🔒 <b>VIP-аналитика:</b> Победа Зенита с форой (-1.5) (Доступно с VIP)</div>
             <div class="predict-box">
                 <input type="number" id="p3_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p3_a" min="0" max="15" placeholder="0">
                 <button class="btn" onclick="sendAction('predict', {match: 'Зенит - Факел', score: val('p3_h')+':'+val('p3_a')})">Поставить</button>
             </div>
         </div>
-
-        <div class="section-title">✅ Завершённые матчи (17-й тур)</div>
-        <div class="card">
-            <div class="teams-row"><span>Спартак</span><span class="score-box">1 : 3</span><span>Динамо М</span></div>
-            <div class="teams-row"><span>Зенит</span><span class="score-box">1 : 1</span><span>Балтика</span></div>
-            <div class="teams-row"><span>Родина</span><span class="score-box">7 : 3</span><span>ЦСКА</span></div>
-            <div class="teams-row"><span>Краснодар</span><span class="score-box">1 : 0</span><span>Рубин</span></div>
-        </div>
+        <div class="section-title">✅ Прошедшие матчи (Нажми для статистики)</div>
+        <div id="recent-matches-list"></div>
     </div>
-
     <div id="page-players" class="page">
-        <div class="section-title">⭐ Мои отслеживаемые игроки (<span id="fav-count">0</span>)</div>
-        <div class="card" id="my-favs-box" style="font-size:12px; color:var(--muted);">Выбери игроков в таблице ниже, чтобы следить за их голами.</div>
+        <div class="section-title">⭐ Избранные игроки (<span id="fav-count">0</span>)</div>
+        <div class="card" id="my-favs-box" style="font-size:12px; color:var(--muted);">Нажми на имя любого игрока в таблице, чтобы открыть его досье как в Google, или на ☆ для трекинга.</div>
 
-        <div class="section-title">📋 Составы Топ-5 клубов (Сезон 26/27)</div>
+        <div class="section-title">📋 Составы Топ-клубов (Нажми на игрока)</div>
         <div class="club-tabs" id="club-tabs">
             <button class="c-tab active" onclick="filterClub('Зенит', this)">Зенит</button>
             <button class="c-tab" onclick="filterClub('Динамо М', this)">Динамо</button>
@@ -91,7 +86,7 @@
 
     <div id="page-roulette" class="page">
         <div class="section-title">🎰 Фан-Рулетка (Вращение: 50 🪙)</div>
-        <div class="card roulette-box">
+        <div class="card" style="text-align:center;">
             <p style="font-size:12px; color:var(--muted);">Выигрывай коины на покупку VIP-статуса и бустеров!</p>
             <div class="wheel-display" id="wheel-text">ГОТОВ К ЗАПУСКУ</div>
             <button class="btn btn-gold" id="spin-btn" style="width:100%; font-size:15px; padding:12px;" onclick="spinWheel()">КРУТИТЬ ЗА 50 🪙</button>
@@ -99,7 +94,7 @@
     </div>
 
     <div id="page-table" class="page">
-        <div class="section-title">📊 Таблица РПЛ (после 17 туров)</div>
+        <div class="section-title">📊 Таблица РПЛ (Обновляется авто-API)</div>
         <div class="card" style="padding:8px;">
             <table>
                 <thead><tr><th>#</th><th>Клуб</th><th class="num">И</th><th class="num">РМ</th><th class="num">О</th></tr></thead>
@@ -126,23 +121,27 @@
             <button class="btn btn-gold" style="width:100%;" onclick="buyCoins()">💳 Пополнить баланс через @fwgegs</button>
         </div>
 
-        <div class="section-title">🛒 Магазин привилегий (За монеты)</div>
+        <div class="section-title">🛒 Магазин привилегий</div>
         <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <div>
                     <div style="font-weight:700; font-size:14px;">👑 VIP-Статус (Навсегда)</div>
-                    <div style="font-size:11px; color:var(--muted);">Открывает прогнозы экспертов и x2 награду за матчи</div>
+                    <div style="font-size:11px; color:var(--muted);">Открывает прогнозы экспертов и x2 награды</div>
                 </div>
                 <button class="btn btn-gold" onclick="buyShopItem('vip', 300)">300 🪙</button>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid #334155;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
                 <div>
-                    <div style="font-weight:700; font-size:14px;">⚡ Сброс лимита трекера</div>
-                    <div style="font-size:11px; color:var(--muted);">Уведомления о каждом ударе в створ</div>
+                    <div style="font-weight:700; font-size:14px;">⚡ Бустер трекера</div>
+                    <div style="font-size:11px; color:var(--muted);">Мгновенные пуши об ударах в створ</div>
                 </div>
                 <button class="btn" onclick="buyShopItem('boost', 150)">150 🪙</button>
             </div>
         </div>
+    </div>
+
+    <div class="modal-overlay" id="detail-modal" onclick="closeModal(event)">
+        <div class="modal-sheet" id="modal-content"></div>
     </div>
 
     <div class="nav">
@@ -152,7 +151,5 @@
         <div class="nav-item" onclick="switchTab('table', this)"><span>📊</span><span>Таблица</span></div>
         <div class="nav-item" id="nav-prof" onclick="switchTab('profile', this)"><span>👤</span><span>Профиль</span></div>
     </div>
-
-    <script src="app.js"></script>
 </body>
 </html>

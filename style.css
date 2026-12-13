@@ -346,3 +346,13 @@ th {
     text-align: center;
     border: 1px solid var(--border);
 }
+
+.club-header { display: flex; align-items: center; gap: 12px; background: var(--card-light); padding: 12px; border-radius: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+.club-logo { width: 42px; height: 42px; object-fit: contain; }
+.squad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+.p-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; text-align: center; position: relative; cursor: pointer; }
+.p-card:active { border-color: var(--accent); transform: scale(0.98); }
+.p-photo { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: #070b14; border: 2px solid var(--border); margin-bottom: 6px; }
+.p-num { position: absolute; top: 8px; left: 10px; font-size: 11px; font-weight: 800; color: var(--muted); }
+.p-star { position: absolute; top: 6px; right: 6px; background: none; border: none; font-size: 16px; color: var(--muted); cursor: pointer; }
+.p-star.active { color: var(--gold); }

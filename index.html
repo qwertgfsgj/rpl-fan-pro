@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RPL PRO HUB 2026/27</title>
+    <script src="https://telegram.org"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div style="font-weight: 800; font-size: 16px;">⚽ RPL PRO 26/27</div>
+        <div class="balance-pill" onclick="switchTab('profile', document.getElementById('nav-prof'))">
+            <span>🪙 <span id="ui-balance">100</span></span>
+            <span style="background: var(--gold); color: #000; border-radius: 50%; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;">+</span>
+        </div>
+    </div>
+
+    <div id="page-matches" class="page active">
+        <div class="section-title">🔥 Ближайшие топ-матчи (18-й тур)</div>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">27.02.2027 • 17:45</span><span style="font-size:12px; color:var(--muted);">Матч тура</span></div>
+            <div class="teams-row"><span>Краснодар</span><span>VS</span><span>Спартак</span></div>
+            <div class="predict-box">
+                <input type="number" id="p1_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p1_a" min="0" max="15" placeholder="0">
+                <button class="btn" onclick="sendAction('predict', {match: 'Краснодар - Спартак', score: val('p1_h')+':'+val('p1_a')})">Прогноз</button>
+            </div>
+        </div>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">27.02.2027 • 15:15</span><span style="font-size:12px; color:var(--muted);">18-й тур</span></div>
+            <div class="teams-row"><span>Ростов</span><span>VS</span><span>ЦСКА</span></div>
+            <div class="predict-box">
+                <input type="number" id="p2_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p2_a" min="0" max="15" placeholder="0">
+                <button class="btn" onclick="sendAction('predict', {match: 'Ростов - ЦСКА', score: val('p2_h')+':'+val('p2_a')})">Прогноз</button>
+            </div>
+        </div>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">28.02.2027 • 17:15</span><span style="font-size:12px; color:var(--muted);">18-й тур</span></div>
+            <div class="teams-row"><span>Зенит</span><span>VS</span><span>Факел</span></div>
+            <div class="predict-box">
+                <input type="number" id="p3_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p3_a" min="0" max="15" placeholder="0">
+                <button class="btn" onclick="sendAction('predict', {match: 'Зенит - Факел', score: val('p3_h')+':'+val('p3_a')})">Прогноз</button>
+            </div>
+        </div>
+        <div class="section-title">✅ Завершённые матчи (17-й тур)</div>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span class="badge badge-done">Завершён • 06.12</span><span style="font-size:11px; color:var(--muted);">Учтено в статистике</span></div>
+            <div class="teams-row"><span>Спартак</span><span class="score-box">1 : 3</span><span>Динамо М</span></div>
+            <div class="teams-row"><span>Зенит</span><span class="score-box">1 : 1</span><span>Балтика</span></div>
+            <div class="teams-row"><span>Родина</span><span class="score-box">7 : 3</span><span>ЦСКА</span></div>
+            <div class="teams-row"><span>Краснодар</span><span class="score-box">1 : 0</span><span>Рубин</span></div>
+        </div>
+    </div>
+
+    <div id="page-players" class="page">
+        <div class="section-title">⭐ Отслеживание игроков (Топ-6 клубов)</div>
+        <div class="card" id="players-list"></div>
+        <button class="btn" style="width:100%;" onclick="savePlayers()">Сохранить подписки в бота</button>
+    </div>
+
+    <div id="page-roulette" class="page">
+        <div class="section-title">🎰 Фан-Рулетка (Цена: 50 🪙)</div>
+        <div class="card roulette-box">
+            <p style="font-size:13px; color:var(--muted);">Выигрывай фан-коины, бустеры прогнозов и VIP-статус!</p>
+            <div class="wheel-display" id="wheel-text">ГОТОВ К ЗАПУСКУ</div>
+            <button class="btn btn-gold" style="width:100%; font-size:15px; padding:12px;" onclick="spinWheel()">КРУТИТЬ ЗА 50 🪙</button>
+        </div>
+    </div>
+
+    <div id="page-table" class="page">
+        <div class="section-title">📊 Таблица РПЛ (после 17 туров)</div>
+        <div class="card" style="padding:8px;">
+            <table>
+                <thead><tr><th>#</th><th>Клуб</th><th class="num">И</th><th class="num">РМ</th><th class="num">О</th></tr></thead>
+                <tbody id="standings-body"></tbody>
+            </table>
+        </div>
+        <div class="section-title">🌐 Официальные сайты Топ-6 клубов</div>
+        <div class="card">
+            <button class="btn btn-outline" onclick="openClub('fc-zenit.ru')">🔵 ФК Зенит — Официальный сайт</button>
+            <button class="btn btn-outline" onclick="openClub('fcdm.ru')">⚪ ФК Динамо Москва — Официальный сайт</button>
+            <button class="btn btn-outline" onclick="openClub('fckrasnodar.ru')">🟢 ФК Краснодар — Официальный сайт</button>
+            <button class="btn btn-outline" onclick="openClub('spartak.com')">🔴 ФК Спартак — Официальный сайт</button>
+            <button class="btn btn-outline" onclick="openClub('pfc-cska.com')">🔵🔴 ПФК ЦСКА — Официальный сайт</button>
+            <button class="btn btn-outline" onclick="openClub('fclm.ru')">🔴🟢 ФК Локомотив — Официальный сайт</button>
+        </div>
+    </div>
+
+    <div id="page-profile" class="page">
+        <div class="section-title">👤 Личный кабинет</div>
+        <div class="card">
+            <p style="margin-bottom:8px;">Игрок: <strong id="prof-name">Болельщик</strong></p>
+            <p style="margin-bottom:8px;">Баланс: <strong style="color:var(--gold);"><span id="prof-bal">100</span> 🪙</strong></p>
+            <p style="margin-bottom:14px;">Реально угадано матчей: <strong style="color:var(--green);" id="prof-wins">0</strong> <span style="font-size:11px; color:var(--muted);">(после финального свистка)</span></p>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Пополнить баланс фан-коинов для рулетки и VIP-прогнозов:</p>
+            <button class="btn btn-gold" style="width:100%;" onclick="buyCoins()">💳 Написать менеджеру (@fwgegs)</button>
+        </div>
+    </div>
+
+    <div class="nav">
+        <div class="nav-item active" onclick="switchTab('matches', this)"><span>⚽</span><span>Матчи</span></div>
+        <div class="nav-item" onclick="switchTab('players', this)"><span>⭐</span><span>Игроки</span></div>
+        <div class="nav-item" onclick="switchTab('roulette', this)"><span>🎰</span><span>Рулетка</span></div>
+        <div class="nav-item" onclick="switchTab('table', this)"><span>📊</span><span>Таблица</span></div>
+        <div class="nav-item" id="nav-prof" onclick="switchTab('profile', this)"><span>👤</span><span>Профиль</span></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

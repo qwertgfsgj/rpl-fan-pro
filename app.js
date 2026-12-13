@@ -242,3 +242,67 @@ function sendAction(type, payload) {
 
 updateUI();
 renderSquad();
+
+const API_KEY = "bf962c636a3a008999f244f1f3999e74";
+
+async function loadDynamicMatches() {
+    const upBox = document.getElementById('upcoming-matches-list');
+    const cacheKey = 'rpl_hub_fixtures_v3';
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+    
+    let fixtures = [];
+    if (cached && (Date.now() - cached.time < 7200000)) {
+        fixtures = cached.data;
+    } else if (API_KEY && !API_KEY.includes("СЮДА_ВСТАВЬ")) {
+        try {
+            const leagues = Array(39, 140, 235);
+            for (const lg of leagues) {
+                const res = await fetch('https://' + 'v3.football.api-sports.io/fixtures?league=' + lg + '&next=2', {
+                    headers: { 'x-apisports-key': API_KEY }
+                });
+                const json = await res.json();
+                if (json.response) fixtures.push(...json.response);
+            }
+            if (fixtures.length > 0) {
+                localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), data: fixtures }));
+            }
+        } catch (e) { console.log("Ошибка API:", e); }
+    }
+
+    if (fixtures.length > 0) {
+        upBox.innerHTML = "";
+        fixtures.forEach((f, idx) => {
+            const status = f.fixture.status.short;
+            if (Array('FT', 'AET', 'PEN').includes(status)) return;
+            
+            const dateObj = new Date(f.fixture.date);
+            const dateStr = dateObj.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }) + ' • ' + dateObj.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            const mName = `${f.teams.home.name} - ${f.teams.away.name}`;
+            const vipText = isVip ? '🔓 <b>VIP-аналитика:</b> Высокий шанс ОЗ или ТБ 2.5' : '🔒 <b>VIP-аналитика:</b> Доступно с VIP-статусом';
+
+            upBox.innerHTML += `
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">${f.league.name} • ${dateStr}</span><span style="font-size:11px; color:var(--gold);">+<span class="reward-val">${isVip ? 200 : 100}</span> 🪙</span></div>
+                    <div class="teams-row"><span>${f.teams.home.name}</span><span style="color:var(--muted); font-size:13px;">VS</span><span>${f.teams.away.name}</span></div>
+                    <div class="vip-tip">${vipText}</div>
+                    <div class="predict-box">
+                        <input type="number" id="dyn_h_${idx}" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="dyn_a_${idx}" min="0" max="15" placeholder="0">
+                        <button class="btn" onclick="sendAction('predict', {match: '${mName}', score: val('dyn_h_${idx}')+':'+val('dyn_a_${idx}')})">Поставить</button>
+                    </div>
+                </div>`;
+        });
+    } else {
+        upBox.innerHTML = `
+            <div class="card">
+                <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">Ла Лига • 20.12 • 20:30</span><span style="font-size:11px; color:var(--gold);">+<span class="reward-val">${isVip ? 200 : 100}</span> 🪙</span></div>
+                <div class="teams-row"><span>Реал Мадрид</span><span style="color:var(--muted); font-size:13px;">VS</span><span>Севилья</span></div>
+                <div class="predict-box">
+                    <input type="number" id="fb_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="fb_a" min="0" max="15" placeholder="0">
+                    <button class="btn" onclick="sendAction('predict', {match: 'Реал Мадрид - Севилья', score: val('fb_h')+':'+val('fb_a')})">Поставить</button>
+                </div>
+            </div>`;
+    }
+}
+
+loadDynamicMatches();
+

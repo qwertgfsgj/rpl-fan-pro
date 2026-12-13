@@ -108,21 +108,17 @@ teams.forEach(t => {
     tbody.innerHTML += `<tr><td>${t.pos}</td><td><strong>${t.name}</strong></td><td class="num">${t.g}</td><td class="num">${t.diff}</td><td class="num"><strong>${t.pts}</strong></td></tr>`;
 });
 
-const squadData = [
-    { id: "glushenkov", club: "Зенит", name: "М. Глушенков", full: "Максим Глушенков", age: "27 лет", pos: "ПЗ", games: 16, goals: 12, assists: 5, rating: "7.8", last: "vs Балтика (1:1) — 90 мин, 1 гол (Оценка 7.9)\nvs Кр. Советов (3:1) — 2 гола + пас (Оценка 8.8)" },
-    { id: "sobolev", club: "Зенит", name: "А. Соболев", full: "Александр Соболев", age: "29 лет", pos: "НП", games: 17, goals: 11, assists: 4, rating: "7.5", last: "vs Балтика (1:1) — 78 мин, 3 удара (Оценка 7.1)\nvs Кр. Советов (3:1) — 1 гол (Оценка 7.8)" },
-    { id: "wendel", club: "Зенит", name: "Вендел", full: "Маркус Вендел", age: "29 лет", pos: "ПЗ", games: 15, goals: 3, assists: 8, rating: "7.7", last: "vs Балтика (1:1) — 90 мин, ассист (Оценка 7.6)\nvs Ахмат (2:0) — 90 мин, 94% точных пасов" },
-    { id: "tyukavin", club: "Динамо М", name: "К. Тюкавин", full: "Константин Тюкавин", age: "24 года", pos: "НП", games: 17, goals: 8, assists: 2, rating: "7.4", last: "vs Спартак (3:1) — 85 мин, дубль (Оценка 8.6)\nvs Факел (2:0) — 1 гол (Оценка 7.7)" },
-    { id: "bitello", club: "Динамо М", name: "Бителло", full: "Жоао Бителло", age: "26 лет", pos: "ПЗ", games: 16, goals: 4, assists: 7, rating: "7.6", last: "vs Спартак (3:1) — 90 мин, 1+1 (Оценка 8.4)\nvs Факел (2:0) — 1 гол (Оценка 7.8)" },
-    { id: "cordoba", club: "Краснодар", name: "Д. Кордоба", full: "Джон Кордоба", age: "33 года", pos: "НП", games: 16, goals: 7, assists: 1, rating: "7.4", last: "vs Рубин (1:0) — 90 мин, победный гол (Оценка 7.9)\nvs Локомотив (2:2) — 1 гол (Оценка 7.5)" },
-    { id: "spertsyan", club: "Краснодар", name: "Э. Сперцян", full: "Эдуард Сперцян", age: "26 лет", pos: "ПЗ", games: 17, goals: 6, assists: 5, rating: "7.6", last: "vs Рубин (1:0) — 90 мин, ассист (Оценка 7.8)\nvs Локомотив (2:2) — 1 гол (Оценка 7.7)" },
-    { id: "ugalde", club: "Спартак", name: "М. Угальде", full: "Манфред Угальде", age: "24 года", pos: "НП", games: 17, goals: 6, assists: 2, rating: "7.2", last: "vs Динамо М (1:3) — 90 мин, 1 гол (Оценка 7.3)\nvs Оренбург (2:0) — 1 гол (Оценка 7.6)" },
-    { id: "barco", club: "Спартак", name: "Э. Барко", full: "Эсекьель Барко", age: "27 лет", pos: "ПЗ", games: 16, goals: 5, assists: 6, rating: "7.5", last: "vs Динамо М (1:3) — 90 мин, ассист (Оценка 7.4)\nvs Оренбург (2:0) — 1+1 (Оценка 8.3)" },
-    { id: "oblyakov", club: "ЦСКА", name: "И. Обляков", full: "Иван Обляков", age: "28 лет", pos: "ПЗ", games: 17, goals: 7, assists: 2, rating: "7.3", last: "vs Родина (3:7) — 90 мин, 1 гол (Оценка 7.2)\nvs Ростов (1:0) — победный гол (Оценка 8.0)" },
-    { id: "fayzullaev", club: "ЦСКА", name: "А. Файзуллаев", full: "Аббосбек Файзуллаев", age: "23 года", pos: "ПЗ", games: 16, goals: 3, assists: 5, rating: "7.4", last: "vs Родина (3:7) — 74 мин, 1 гол (Оценка 7.4)\nvs Ростов (1:0) — 82 мин (Оценка 7.1)" }
-];
+
+const clubMeta = {
+    "Зенит": { id: 596, logo: "https://" + "media.api-sports.io/football/teams/596.png", city: "Санкт-Петербург" },
+    "Динамо М": { id: 597, logo: "https://" + "media.api-sports.io/football/teams/597.png", city: "Москва" },
+    "Краснодар": { id: 605, logo: "https://" + "media.api-sports.io/football/teams/605.png", city: "Краснодар" },
+    "Спартак": { id: 558, logo: "https://" + "media.api-sports.io/football/teams/558.png", city: "Москва" },
+    "ЦСКА": { id: 555, logo: "https://" + "media.api-sports.io/football/teams/555.png", city: "Москва" }
+};
 
 let currentClub = "Зенит";
+let loadedPlayers = [];
 
 function filterClub(clubName, btn) {
     currentClub = clubName;
@@ -131,70 +127,106 @@ function filterClub(clubName, btn) {
     renderSquad();
 }
 
-function renderSquad() {
-    const ptbody = document.getElementById('players-tbody');
-    ptbody.innerHTML = "";
-    squadData.filter(p => p.club === currentClub).forEach(p => {
-        const isFav = savedFavs.includes(p.id);
-        ptbody.innerHTML += `
-            <tr>
-                <td onclick="openPlayerModal('${p.id}')" style="cursor:pointer;"><strong style="color:#60a5fa; text-decoration:underline;">${p.name}</strong></td>
-                <td class="num" style="color:var(--muted);">${p.pos}</td>
-                <td class="num">${p.games}</td>
-                <td class="num" style="color:var(--green); font-weight:bold;">${p.goals}+${p.assists}</td>
-                <td class="num"><button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${p.id}')">${isFav ? '★' : '☆'}</button></td>
-            </tr>`;
-    });
-}
+async function renderSquad() {
+    const tableCard = document.querySelector('#page-players .card[style*="overflow-x"]');
+    const meta = clubMeta[currentClub];
+    const cacheKey = 'squad_cache_v1_' + meta.id;
+    let squad = JSON.parse(localStorage.getItem(cacheKey) || 'null');
 
+    tableCard.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted);">Загрузка состава ${currentClub}...</div>`;
+
+    if (!squad && typeof API_KEY !== 'undefined') {
+        try {
+            const res = await fetch('https://' + 'v3.football.api-sports.io/players/squads?team=' + meta.id, {
+                headers: { 'x-apisports-key': API_KEY }
+            });
+            const json = await res.json();
+            if (json.response && json.response[0]) {
+                squad = json.response[0].players;
+                localStorage.setItem(cacheKey, JSON.stringify(squad));
+            }
+        } catch (e) { console.log("Ошибка загрузки состава:", e); }
+    }
+
+    if (!squad || squad.length === 0) {
+        tableCard.innerHTML = `<div style="text-align:center; padding:16px; color:var(--muted);">Не удалось загрузить состав. Проверь API-ключ.</div>`;
+        return;
+    }
+
+    loadedPlayers = squad;
+    const posMap = { "Goalkeeper": "Вратарь", "Defender": "Защитник", "Midfielder": "Полузащитник", "Attacker": "Нападающий" };
+
+    let html = `
+        <div class="club-header">
+            <img src="${meta.logo}" class="club-logo">
+            <div>
+                <div style="font-weight:800; font-size:16px;">ФК ${currentClub}</div>
+                <div style="font-size:12px; color:var(--muted);">${meta.city} • В заявке: ${squad.length} игроков</div>
+            </div>
+        </div>
+        <div class="squad-grid">`;
+
+    squad.forEach(p => {
+        const pid = String(p.id);
+        const isFav = savedFavs.includes(pid);
+        const posRu = posMap[p.position] || p.position;
+        html += `
+            <div class="p-card" onclick="openPlayerModal('${pid}')">
+                <span class="p-num">#${p.number || '-'}</span>
+                <button class="p-star ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFav('${pid}')">${isFav ? '★' : '☆'}</button>
+                <img src="${p.photo}" class="p-photo">
+                <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+                <div style="font-size:11px; color:var(--muted); margin-top:2px;">${posRu} • ${p.age ? p.age + ' лет' : ''}</div>
+            </div>`;
+    });
+
+    html += `</div>`;
+    tableCard.style.background = "transparent";
+    tableCard.style.border = "none";
+    tableCard.style.padding = "0";
+    tableCard.innerHTML = html;
+}
 function openPlayerModal(id) {
-    const p = squadData.find(x => x.id === id);
+    const p = loadedPlayers.find(x => String(x.id) === String(id));
+    if (!p) return;
+    const posMap = { "Goalkeeper": "Вратарь", "Defender": "Защитник", "Midfielder": "Полузащитник", "Attacker": "Нападающий" };
     document.getElementById('modal-content').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span class="badge badge-top">${p.club} • ${p.pos}</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="badge badge-top">ФК ${currentClub} • #${p.number || '-'}</span>
             <button onclick="document.getElementById('detail-modal').classList.remove('open')" style="background:none; border:none; color:var(--muted); font-size:20px;">✕</button>
         </div>
-        <div style="font-size:20px; font-weight:800;">${p.full}</div>
-        <div style="font-size:13px; color:var(--muted); margin-top:2px;">Возраст: ${p.age} • Средняя оценка: <b style="color:var(--gold);">${p.rating}</b></div>
-        <div class="stat-grid">
-            <div class="stat-box"><div style="font-size:18px; font-weight:800;">${p.games}</div><div style="font-size:11px; color:var(--muted);">Матчей</div></div>
-            <div class="stat-box"><div style="font-size:18px; font-weight:800; color:var(--green);">${p.goals}</div><div style="font-size:11px; color:var(--muted);">Голов</div></div>
-            <div class="stat-box"><div style="font-size:18px; font-weight:800; color:#60a5fa;">${p.assists}</div><div style="font-size:11px; color:var(--muted);">Ассистов</div></div>
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+            <img src="${p.photo}" style="width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); background:#070b14;">
+            <div>
+                <div style="font-size:20px; font-weight:800;">${p.name}</div>
+                <div style="font-size:13px; color:var(--muted); margin-top:3px;">${posMap[p.position] || p.position} • ${p.age ? p.age + ' лет' : 'Основной состав'}</div>
+            </div>
         </div>
-        <div class="card" style="background:#070b14; margin-top:8px;">
-            <div style="font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:700;">ПОСЛЕДНИЕ ИГРЫ В СЕЗОНЕ:</div>
-            <div style="font-size:13px; white-space:pre-line; line-height:1.5;">${p.last}</div>
+        <div class="card" style="background:#070b14;">
+            <div style="font-size:12px; color:var(--muted);">Статус в заявке: <b style="color:var(--green);">Активный игрок сезона 2026/27</b></div>
         </div>`;
     document.getElementById('detail-modal').classList.add('open');
 }
 
 function closeModal(e) {
-    if (e.target.id === 'detail-modal') {
-        document.getElementById('detail-modal').classList.remove('open');
-    }
+    if (e.target.id === 'detail-modal') document.getElementById('detail-modal').classList.remove('open');
 }
 
 function renderFavSummary() {
     document.getElementById('fav-count').innerText = savedFavs.length;
     const box = document.getElementById('my-favs-box');
-    if (savedFavs.length === 0) {
-        box.innerHTML = "Нажми на синее имя игрока в таблице для просмотра досье, или на ☆ для подписки.";
-        return;
-    }
-    box.innerHTML = squadData.filter(p => savedFavs.includes(p.id)).map(p => `<b>${p.name}</b> (${p.club})`).join(" • ");
+    box.innerHTML = savedFavs.length === 0 ? "Нажми на карточку игрока для просмотра досье, или на ☆ для подписки." : `Выбрано игроков в трекере: <b>${savedFavs.length}</b>`;
 }
 
 function toggleFav(id) {
-    if (savedFavs.includes(id)) {
-        savedFavs = savedFavs.filter(x => x !== id);
-    } else {
-        savedFavs.push(id);
-    }
+    const pid = String(id);
+    savedFavs = savedFavs.includes(pid) ? savedFavs.filter(x => x !== pid) : [...savedFavs, pid];
     renderSquad();
     renderFavSummary();
 }
 
 function savePlayers() { sendAction('fav_players', { players: savedFavs }); }
+
 
 function spinWheel() {
     if (balance < 50) {

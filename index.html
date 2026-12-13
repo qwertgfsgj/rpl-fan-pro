@@ -29,34 +29,9 @@
     </div>
 
     <div id="page-matches" class="page active">
-        <div class="section-title">🔥 Ближайшие топ-матчи (18-й тур)</div>
-        <div class="card">
-            <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">27.02 • 17:45</span><span style="font-size:11px; color:var(--gold);">Награда: +<span class="reward-val">100</span> 🪙</span></div>
-            <div class="teams-row"><span>Краснодар</span><span style="color:var(--muted); font-size:13px;">VS</span><span>Спартак</span></div>
-            <div class="vip-tip" id="tip-1">🔒 <b>VIP-аналитика:</b> Обе забьют (ОЗ) • Вероятность 74% (Доступно с VIP)</div>
-            <div class="predict-box">
-                <input type="number" id="p1_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p1_a" min="0" max="15" placeholder="0">
-                <button class="btn" onclick="sendAction('predict', {match: 'Краснодар - Спартак', score: val('p1_h')+':'+val('p1_a')})">Поставить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">27.02 • 15:15</span><span style="font-size:11px; color:var(--gold);">Награда: +<span class="reward-val">100</span> 🪙</span></div>
-            <div class="teams-row"><span>Ростов</span><span style="color:var(--muted); font-size:13px;">VS</span><span>ЦСКА</span></div>
-            <div class="vip-tip" id="tip-2">🔒 <b>VIP-аналитика:</b> Тотал больше 2.5 • Вероятность 68% (Доступно с VIP)</div>
-            <div class="predict-box">
-                <input type="number" id="p2_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p2_a" min="0" max="15" placeholder="0">
-                <button class="btn" onclick="sendAction('predict', {match: 'Ростов - ЦСКА', score: val('p2_h')+':'+val('p2_a')})">Поставить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div style="display:flex; justify-content:space-between;"><span class="badge badge-top">28.02 • 17:15</span><span style="font-size:11px; color:var(--gold);">Награда: +<span class="reward-val">100</span> 🪙</span></div>
-            <div class="teams-row"><span>Зенит</span><span style="color:var(--muted); font-size:13px;">VS</span><span>Факел</span></div>
-            <div class="vip-tip" id="tip-3">🔒 <b>VIP-аналитика:</b> Победа Зенита с форой (-1.5) (Доступно с VIP)</div>
-            <div class="predict-box">
-                <input type="number" id="p3_h" min="0" max="15" placeholder="0"><span>:</span><input type="number" id="p3_a" min="0" max="15" placeholder="0">
-                <button class="btn" onclick="sendAction('predict', {match: 'Зенит - Факел', score: val('p3_h')+':'+val('p3_a')})">Поставить</button>
-            </div>
-        </div>
+                <div class="section-title">🔥 Ближайшие топ-матчи (Автообновление)</div>
+        <div id="upcoming-matches-list"><div class="card" style="text-align:center; color:var(--muted);">Загрузка актуального расписания...</div></div>
+
         <div class="section-title">✅ Прошедшие матчи (Нажми для статистики)</div>
         <div id="recent-matches-list"></div>
     </div>
